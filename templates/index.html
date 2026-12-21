@@ -226,16 +226,12 @@
                       </form>
                       {% endif %}
                     </div>
-                    <div class="star-picker" data-member="{{ book.id }}_{{ member.id }}">
-                      {% for star in range(1, 6) %}
-                        <span class="star-btn {% if cur == star %}active{% endif %}"
-                              data-value="{{ star }}" title="{{ star }}">★</span>
-                      {% endfor %}
-                      <input type="hidden"
-                             name="rating_{{ member.id }}"
-                             id="rating_{{ book.id }}_{{ member.id }}"
-                             value="{{ cur or '' }}">
-                    </div>
+                    <select name="rating_{{ member.id }}" class="form-select form-select-sm" style="width:auto">
+  <option value="">—</option>
+  {% for v in range(4, 21) %}{% set val = v / 4 %}
+  <option value="{{ val }}" {% if cur == val %}selected{% endif %}>{{ "%.2f"|format(val) }}</option>
+  {% endfor %}
+</select>
                   </div>
                 {% endfor %}
               {% else %}

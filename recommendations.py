@@ -115,7 +115,7 @@ def get_member_recommendation(member_name: str, history: list[dict]) -> dict:
 
     sorted_history = sorted(history, key=lambda x: x["rating"], reverse=True)
     loved = [h for h in history if h["rating"] >= 4]
-    middle = [h for h in history if h["rating"] == 3]
+    middle = [h for h in history if 2 < h["rating"] < 4]
     disliked = [h for h in history if h["rating"] <= 2]
     avg = sum(h["rating"] for h in history) / len(history)
 

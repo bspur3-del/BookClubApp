@@ -186,7 +186,7 @@ def rate_past_book(book_id):
         if raw is None or raw == "":
             continue
         try:
-            value = int(raw)
+            value = float(raw)
         except ValueError:
             flash(f"Invalid rating for {member.name}.", "danger")
             return redirect(url_for("index"))
@@ -366,11 +366,11 @@ def rate_book(book_id):
         if raw is None or raw == "":
             continue
         try:
-            value = int(raw)
+            value = float(raw)
         except ValueError:
             flash(f"Invalid rating for {member.name}.", "danger")
             return redirect(url_for("book_detail", book_id=book_id))
-        if not (1 <= value <= 5):
+        if not (1 <= value <= 5) or round(value * 4) != value * 4:
             flash(f"Rating for {member.name} must be between 1 and 5.", "danger")
             return redirect(url_for("book_detail", book_id=book_id))
         existing = Rating.query.filter_by(member_id=member.id, book_id=book_id).first()
