@@ -62,7 +62,7 @@ class Rating(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     member_id = db.Column(db.Integer, db.ForeignKey("members.id"), nullable=False)
     book_id = db.Column(db.Integer, db.ForeignKey("books.id"), nullable=False)
-   rating = db.Column(db.Float, nullable=False)
+    rating = db.Column(db.Float, nullable=False)
 
     __table_args__ = (
         db.UniqueConstraint("member_id", "book_id", name="unique_member_book"),
