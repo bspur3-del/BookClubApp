@@ -82,7 +82,7 @@ class Rating(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     member_id = db.Column(db.Integer, db.ForeignKey("members.id"), nullable=False)
     book_id = db.Column(db.Integer, db.ForeignKey("books.id"), nullable=False)
-    rating = db.Column(db.Integer, nullable=False)
+    rating = db.Column(db.Float, nullable=False)
 
     __table_args__ = (
         db.UniqueConstraint("member_id", "book_id", name="unique_member_book"),
@@ -119,7 +119,7 @@ class PastBookRating(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     member_id = db.Column(db.Integer, db.ForeignKey("members.id"), nullable=False)
     past_book_id = db.Column(db.Integer, db.ForeignKey("past_books.id"), nullable=False)
-    rating = db.Column(db.Integer, nullable=False)
+    rating = db.Column(db.Float, nullable=False)
 
     __table_args__ = (
         db.UniqueConstraint("member_id", "past_book_id", name="unique_member_past_book"),
