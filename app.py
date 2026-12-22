@@ -389,7 +389,7 @@ def rate_book(book_id):
         raw = request.form.get(f"rating_{member.id}")
         if raw is None or raw == "":
             continue
-                try:
+        try:
             value = float(raw)
         except ValueError:
             flash(f"Invalid rating for {member.name} (received: {ascii(raw)}, length {len(raw)}).", "danger")
