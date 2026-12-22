@@ -24,6 +24,8 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key")
 app.config["HAS_API_KEY"] = bool(os.environ.get("ANTHROPIC_API_KEY"))
 db.init_app(app)
 migrate = Migrate(app, db)
+from wrapped import wrapped_bp
+app.register_blueprint(wrapped_bp)
 
 with app.app_context():
     try:

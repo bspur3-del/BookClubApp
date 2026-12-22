@@ -35,6 +35,9 @@
           </li>
           <li class="nav-item">
             <a class="nav-link{% if request.endpoint == 'pages_and_pours' %} active{% endif %}" href="{{ url_for('pages_and_pours') }}">🍹 Pages & Pours</a>
+          </li>          
+          <li class="nav-item">
+            <a class="nav-link{% if request.endpoint == 'wrapped.wrapped_page' %} active{% endif %}" href="{{ url_for('wrapped.wrapped_page') }}">🎬 Book Club Wrapped</a>
           </li>
         </ul>
       </div>
