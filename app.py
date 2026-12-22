@@ -189,7 +189,7 @@ def rate_past_book(book_id):
         try:
             value = float(raw)
         except ValueError:
-            flash(f"Invalid rating for {member.name} (received: {raw!r}).", "danger")
+            flash(f"Invalid rating for {member.name} (received: {ascii(raw)}, length {len(raw)}).", "danger")
             return redirect(url_for("index"))
         if not (1 <= value <= 5) or round(value * 4) != value * 4:
             flash(f"Rating for {member.name} must be between 1 and 5.", "danger")
@@ -392,7 +392,7 @@ def rate_book(book_id):
         try:
             value = int(raw)
         except ValueError:
-            flash(f"Invalid rating for {member.name} (received: {raw!r}).", "danger")
+            flash(f"Invalid rating for {member.name} (received: {ascii(raw)}, length {len(raw)}).", "danger")
             return redirect(url_for("book_detail", book_id=book_id))
         if not (1 <= value <= 5):
             flash(f"Rating for {member.name} must be between 1 and 5.", "danger")
