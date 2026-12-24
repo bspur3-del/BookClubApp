@@ -395,4 +395,55 @@
     raf = requestAnimationFrame(tick);
   }
 
-  function syncPause() { pauseBtn.textContent = userPaused ? '▶' : '❚❚'; pauseBtn.setAttribute('aria-label', userPaused ? 'Play' :
+  function syncPause() { pauseBtn.textContent = userPaused ? '▶' : '❚❚'; pauseBtn.setAttribute('aria-label', userPaused ? 'Play' : 'Pause'); }
+
+  function open() {
+    player.hidden = false;
+    document.body.style.overflow = 'hidden';
+    userPaused = false; holding = false; syncPause();
+    running = true; last = 0;
+    show(0);
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+  }
+  function close() {
+    running = false; cancelAnimationFrame(raf);
+    player.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function next() { if (idx < slides.length - 1) show(idx + 1); }
+  function prev() { show(idx > 0 && elapsed < 1200 ? idx - 1 : idx); }
+
+  document.getElementById('wrOpen').addEventListener('click', open);
+  document.getElementById('wrClose').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+  document.getElementById('wrDone').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+  document.getElementById('wrReplay').addEventListener('click', function (e) { e.stopPropagation(); userPaused = false; syncPause(); show(0); });
+  pauseBtn.addEventListener('click', function (e) { e.stopPropagation(); userPaused = !userPaused; syncPause(); });
+
+  // Tap left side = back, tap right side = next, press-and-hold = pause
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('button')) return;
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(function () { holding = true; }, 220);
+  });
+  function release(e) {
+    clearTimeout(holdTimer);
+    if (e.target.closest && e.target.closest('button')) return;
+    if (holding) { holding = false; return; }
+    var rect = stage.getBoundingClientRect();
+    var x = (e.clientX - rect.left) / rect.width;
+    if (x < 0.3) prev(); else next();
+  }
+  stage.addEventListener('pointerup', release);
+  stage.addEventListener('pointercancel', function () { clearTimeout(holdTimer); holding = false; });
+  stage.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (player.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') next();
+    else if (e.key === 'ArrowLeft') prev();
+    else if (e.key === ' ' || e.key === 'p') { e.preventDefault(); userPaused = !userPaused; syncPause(); }
+  });
+})();
+</script>
+{% endblock %}
